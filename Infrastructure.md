@@ -217,6 +217,24 @@ server {
 
     error_page 500 502 503 504 /500.html;
 }
+
+server {
+    listen 80;
+
+    server_name disic.xiz;
+
+    return 301 https://dusic.fizvlad.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name disic.xiz;
+
+    ssl_certificate /etc/letsencrypt/live/disic.xyz/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/disic.xyz/privkey.pem;
+
+    return 301 https://dusic.fizvlad.com$request_uri;
+}
 ```
 2. `sudo nginx -t` - проверка корректности конфигурации
 3. `sudo service nginx restart` - перезагрузка nginx
