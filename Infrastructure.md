@@ -84,7 +84,7 @@ maxretry = 6
 
 ### Настройка доступа к репозиторию
 Этот шаг должен быть уже не нужен, учитывая, что репозиторий теперь публичный
-1. `ssh-keygen -t rsa -b 4096 -C "fizvlad@mail.ru" && cat ~/.ssh/id_rsa.pub` - SSH ключ сервера, его надо добавить в настройки репозитория Github
+1. `ssh-keygen -t rsa -b 4096 -C "your@mail.ru" && cat ~/.ssh/id_rsa.pub` - SSH ключ сервера, его надо добавить в настройки репозитория Github
 
 ### Прочие зависимости
 1. `sudo apt install libpq-dev` - взаимодействие с Postgres
