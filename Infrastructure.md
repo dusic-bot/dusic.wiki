@@ -73,7 +73,7 @@ maxretry = 6
 3. `shards install` - библиотеки
 4. `sudo apt install libopus-dev` - зависимость
 5. `crystal build -s -t -p --release ./src/main.cr -o ./bin/mp3_to_dca` - бинарник
-6. `sudo ln -s ~/mp3_to_dca-cr/bin/mp3_to_dca /usr/local/bin/mp3_to_dca` - симлинк на конвертер
+6. `sudo ln -s $PWD/bin/mp3_to_dca /usr/local/bin/mp3_to_dca` - симлинк на конвертер
 
 ### Установка youtube-dl
 1. `sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl`
