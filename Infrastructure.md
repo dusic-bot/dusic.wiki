@@ -240,3 +240,89 @@ server {
 3. `sudo service nginx restart` - перезагрузка nginx
 4. `sudo tail -f /var/log/nginx/access.log` - лог обращений
 5. `sudo tail -f /var/log/nginx/error.log` - лог ошибок
+
+***
+
+## Настройка прокси
+
+Контекст: Иногда ВК начинает выбивать капчу на логине или на поиске. Лучший способ - создание интерфейса для её решения, либо подключение к какому-нибудь сервису решения капчи. Быстро можно решать, зайдя в ВК через прокси сервера с приложением. Проще всего использовать [3proxy](https://github.com/3proxy/3proxy)
+
+### Установка прокси
+
+Примечание: Манипуляции под root-пользователем
+
+1. `wget https://github.com/z3APA3A/3proxy/archive/0.9.3.tar.gz` - скачать исходники (можно и версии новее)
+2. `tar -xvf 0.9.3.tar.gz`
+3. `cd 3proxy-0.9.3/`
+4. `sudo make -f Makefile.Linux` - сбор пакета под Линукс
+5. `sudo mkdir /etc/3proxy`
+6. `sudo mkdir -p /var/log/3proxy`
+7. `sudo cp bin/3proxy /usr/local/bin/`
+8. `sudo adduser --system --disabled-login --no-create-home --group proxy3` - создание пользователя
+9. `id proxy3` - копируем ID пользователя (увидим что-то такое: `uid=113(proxy3) gid=120(proxy3) groups=120(proxy3)`)
+10. `sudo chown proxy3:proxy3 -R /etc/3proxy`
+11. `sudo chown proxy3:proxy3 /usr/local/bin/3proxy`
+12. `sudo chown proxy3:proxy3 /var/log/3proxy`
+13. `sudo ufw allow 4545/tcp` - заранее открываем порт
+14. `sudo ufw reload`
+
+### Настройка прокси
+
+Вот тут: `sudo vim /etc/3proxy/3proxy.cfg`
+
+```
+# User and group
+setgid 120
+setuid 113
+
+# Launch as daemon
+daemon
+
+# Logging
+log /var/log/3proxy/3proxy.log D
+logformat "- +_L%t.%. %N.%p %E %U %C:%c %R:%r %O %I %h %T"
+
+# Allow all
+allow * * * *
+
+# Auth
+auth strong
+users "dusic:CL:complicatedPassword"
+
+# DNS servers
+nserver 8.8.8.8
+nserver 77.88.8.8
+nserver 127.0.0.53
+
+# DNS cache
+nscache 65536
+
+# Port
+proxy -p4545 -n -a
+```
+
+### Настройка демона
+
+Вот тут: `sudo vim /etc/systemd/system/3proxy.service`
+
+```
+[Unit]
+Description=3proxy Proxy Server
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/3proxy /etc/3proxy/3proxy.cfg
+ExecStop=/bin/kill `/usr/bin/pgrep 3proxy`
+RemainAfterExit=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Запускаем нового демона:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable 3proxy
+sudo systemctl start 3proxy
+```
