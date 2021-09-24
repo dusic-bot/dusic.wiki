@@ -99,7 +99,7 @@ After=network.target
 [Service]
 Type=simple
 User=dusic
-Environment=RAILS_ENV=production
+Environment="RAILS_ENV=production" "RAILS_MAX_THREADS=8"
 WorkingDirectory=/home/dusic/dusic/current
 ExecStart=/home/dusic/.rvm/bin/rvm default do bundle exec puma -C /home/dusic/dusic/current/config/puma.rb -e production
 ExecReload=/bin/kill -TSTP $MAINPID
