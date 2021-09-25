@@ -46,3 +46,13 @@ sudo systemctl start node_exporter
 sudo systemctl status node_exporter
 sudo systemctl enable node_exporter
 ```
+
+## Установка Prometheus
+
+1. `sudo useradd --no-create-home --shell /bin/false prometheus`
+2. `wget https://github.com/prometheus/prometheus/releases/download/v2.30.0/prometheus-2.30.0.linux-amd64.tar.gz`
+3. `tar -xvzf prometheus-2.30.0.linux-amd64.tar.gz`
+4. `sudo cp prometheus-2.30.0.linux-amd64/prometheus /usr/local/bin/`
+5. `sudo cp prometheus-2.30.0.linux-amd64/promtool /usr/local/bin/`
+
+WIP
