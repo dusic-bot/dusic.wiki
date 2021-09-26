@@ -54,5 +54,101 @@ sudo systemctl enable node_exporter
 3. `tar -xvzf prometheus-2.30.0.linux-amd64.tar.gz`
 4. `sudo cp prometheus-2.30.0.linux-amd64/prometheus /usr/local/bin/`
 5. `sudo cp prometheus-2.30.0.linux-amd64/promtool /usr/local/bin/`
+6. `sudo mkdir /etc/prometheus`
+7. `sudo cp -r prometheus-2.30.0.linux-amd64/consoles/ /etc/prometheus/consoles`
+8. `sudo cp -r prometheus-2.30.0.linux-amd64/console_libraries/ /etc/prometheus/console_libraries`
+9. `sudo chown -R prometheus:prometheus /etc/prometheus`
+10. `sudo mkdir /var/lib/prometheus`
+11. `sudo chown prometheus:prometheus /var/lib/prometheus`
+12. `rm -rf prometheus-2.30.0.linux-amd64`
+13. `rm prometheus-2.30.0.linux-amd64.tar.gz`
 
-WIP
+### Конфигурация Prometheus
+
+Вот тут `sudo vim /etc/prometheus/prometheus.yml`
+```
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+  - job_name: "client-canary"
+    basic_auth:
+      username: "dusic"
+      password: "overComplicatedPassword"
+    static_configs:
+      - targets: ["0.0.0.0:9100"] # Setup correct IP and port
+```
+
+### Конфигурация демона
+
+Вот тут `sudo vim /etc/systemd/system/prometheus.service`
+```
+[Unit]
+Description=Prometheus
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=prometheus
+Group=prometheus
+ExecStart=/usr/local/bin/prometheus \
+    --config.file /etc/prometheus/prometheus.yml \
+    --storage.tsdb.path /var/lib/prometheus/ \
+    --web.console.templates=/etc/prometheus/consoles \
+    --web.console.libraries=/etc/prometheus/console_libraries
+
+[Install]
+WantedBy=default.target
+```
+
+Запуск демона:
+```
+sudo systemctl daemon-reload
+sudo systemctl start prometheus
+sudo systemctl status prometheus
+sudo systemctl enable prometheus
+```
+
+## Установка Grafana
+
+```
+sudo apt-get install -y adduser libfontconfig1
+wget https://dl.grafana.com/oss/release/grafana_8.1.5_amd64.deb
+sudo dpkg -i grafana_8.1.5_amd64.deb
+sudo systemctl start grafana-server
+sudo systemctl status grafana-server
+sudo systemctl enable grafana-server
+sudo ufw allow 3000/tcp
+```
+
+### Конфигурация
+
+Дополнить следующим образом:
+```
+# ...
+[server]
+domain = dusic.fizvlad.com
+root_url = %(protocol)s://%(domain)s:%(http_port)s/grafana/
+serve_from_sub_path = true
+# ...
+```
+
+Рестарт сервера: `sudo systemctl restart grafana-server`
+
+### Настройка импорта данных
+
+Если Nginx настроен правильно, то настройка идёт через интерфейс на `/grafana`
