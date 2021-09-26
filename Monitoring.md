@@ -45,7 +45,6 @@ WantedBy=default.target
 ```
 sudo systemctl daemon-reload
 sudo systemctl start node_exporter
-sudo systemctl status node_exporter
 sudo systemctl enable node_exporter
 ```
 
@@ -121,7 +120,6 @@ WantedBy=default.target
 ```
 sudo systemctl daemon-reload
 sudo systemctl start prometheus
-sudo systemctl status prometheus
 sudo systemctl enable prometheus
 ```
 
@@ -132,7 +130,6 @@ sudo apt-get install -y adduser libfontconfig1
 wget https://dl.grafana.com/oss/release/grafana_8.1.5_amd64.deb
 sudo dpkg -i grafana_8.1.5_amd64.deb
 sudo systemctl start grafana-server
-sudo systemctl status grafana-server
 sudo systemctl enable grafana-server
 sudo ufw allow 3000/tcp
 ```
