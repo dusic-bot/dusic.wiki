@@ -219,12 +219,12 @@ server {
         proxy_pass http://185.98.87.66:3000/;
     }
 
-    location /grafana/api/live {
+    location /grafana/api/live/ {
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "Upgrade";
         proxy_set_header Host $http_host;
-        proxy_pass http://185.98.87.66:3000/;
+        proxy_pass http://185.98.87.66:3000/api/live/;
     }
 
     error_page 500 502 503 504 /500.html;
