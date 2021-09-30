@@ -53,9 +53,10 @@ sudo systemctl enable node_exporter
 1. `wget https://github.com/martin-helmich/prometheus-nginxlog-exporter/releases/download/v1.9.0/prometheus-nginxlog-exporter_1.9.0_linux_amd64.deb`
 2. `sudo apt install ./prometheus-nginxlog-exporter_1.9.0_linux_amd64.deb`
 3. `rm prometheus-nginxlog-exporter_1.9.0_linux_amd64.deb`
-4. На этом шаге скорее всего потребуется дать права чтения /var/log/nginx/access.log всем пользователям, чтобы демон запустился
-5. `sudo systemctl status prometheus-nginxlog-exporter` - проверяем экспортер
-6. `sudo ufw allow from 0.0.0.0 to any port 4040 proto tcp` - разрешаем серверу с Prometheus доступ к нужному порту (тут надо подставить нужный IP)
+4. `sudo chmod 644 /var/log/nginx/access.log`
+5. Вот тут: `sudo vim /etc/logrotate.d/nginx` поменять разрешения новых log файлов на 644
+6. `sudo systemctl status prometheus-nginxlog-exporter` - проверяем экспортер
+7. `sudo ufw allow from 0.0.0.0 to any port 4040 proto tcp` - разрешаем серверу с Prometheus доступ к нужному порту (тут надо подставить нужный IP)
 
 ## Установка Prometheus
 
