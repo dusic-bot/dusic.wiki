@@ -42,7 +42,7 @@
 1. `sudo apt install fail2ban`
 2. Конфигурация `sudo vim /etc/fail2ban/jail.local`
 ```
-[ssh]
+[sshd]
 enabled  = true
 port     = 2232
 logpath  = /var/log/auth.log
