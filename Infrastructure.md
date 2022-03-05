@@ -221,6 +221,7 @@ server {
     }
 
     location /grafana/ {
+        proxy_set_header Host $http_host;
         proxy_pass http://185.98.87.66:3000/;
     }
 
