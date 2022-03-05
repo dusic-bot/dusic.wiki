@@ -173,6 +173,11 @@ server {
 ### Финальная конфигурация Nginx
 1. `sudo vim /etc/nginx/conf.d/default.conf`
 ```
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  '' close;
+} # this is required to proxy Grafana Live WebSocket connections
+
 server {
     listen 80;
     server_name dusic.fizvlad.com;
