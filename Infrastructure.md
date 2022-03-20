@@ -58,12 +58,12 @@ maxretry = 6
 ### Настройка RVM и Ruby
 1. [Всё по гайду](https://rvm.io/)
 2. Возможно потребуется прогнать `source`, который советует сам RVM
-3. `rvm install 2.7.2` - установка интерпретатора
-4. `gem install bundler:2.2.4` - установка Bundler
+3. `rvm install 3.1.1` - установка интерпретатора
+4. `gem install bundler:2.3.8` - установка Bundler
 5. `gem install rake` - установка Rake
 
 ### Настройка Node.js
-1. [Всё по гайду](https://github.com/nodesource/distributions/blob/master/README.md)
+1. [Всё по гайду](https://github.com/nodesource/distributions/blob/master/README.md), нужна 16-я версия
 2. `sudo npm install -g yarn` - установка Yarn
 
 ### Установка mp3_to_dca
